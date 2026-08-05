@@ -12,7 +12,7 @@ export default function ThemeToggle() {
     setMounted(true);
   }, []);
 
-  /* Avoid hydration flash — next-themes needs the DOM to be ready */
+  /* Avoid hydration flash. next-themes needs the DOM to be ready */
   if (!mounted) return <div className="h-8 w-16 rounded-full" />;
 
   const dark = resolvedTheme === "dark";

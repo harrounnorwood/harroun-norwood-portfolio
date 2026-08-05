@@ -187,7 +187,7 @@ html.dark .hero-glow {
       transparent 70%);
 }
 
-/* Marquee track — pause on hover */
+/* Marquee track. Pause on hover */
 .marquee-track:hover .animate-marquee,
 .marquee-track:hover .animate-marquee-reverse {
   animation-play-state: paused;

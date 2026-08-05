@@ -5,7 +5,7 @@ import FadeUp from "./FadeUp";
 
 // Split tools into two rows for double marquee
 const allTools = stack.flatMap((g) => g.items);
-// Row 1: first half-ish tools, Row 2: rest — both duplicated for seamless loop
+// Row 1 and row 2 are duplicated for a seamless loop
 const row1Tools = [...allTools, ...allTools];
 const row2Tools = [...[...allTools].reverse(), ...[...allTools].reverse()];
 
@@ -36,7 +36,7 @@ export default function Stack() {
             <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-surface to-transparent dark:from-dark-surface" />
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-surface to-transparent dark:from-dark-surface" />
 
-            {/* Row 1 — left to right */}
+            {/* Row 1 left to right */}
             <div className="flex animate-marquee gap-3 whitespace-nowrap pb-3">
               {row1Tools.map((item, i) => (
                 <span
@@ -48,7 +48,7 @@ export default function Stack() {
               ))}
             </div>
 
-            {/* Row 2 — right to left (reverse) */}
+            {/* Row 2 right to left (reverse) */}
             <div className="flex animate-marquee-reverse gap-3 whitespace-nowrap">
               {row2Tools.map((item, i) => (
                 <span

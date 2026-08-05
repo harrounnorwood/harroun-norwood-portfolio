@@ -24,7 +24,7 @@ export default function Experience() {
         </FadeUp>
 
         <div className="relative">
-          {/* Vertical rail — fades out at bottom */}
+          {/* Vertical rail fades out at bottom */}
           <div className="absolute left-5 top-0 h-[calc(100%-2rem)] w-px bg-gradient-to-b from-canvasLine via-canvasLine to-transparent dark:from-dark-line dark:via-dark-line" />
 
           <ol className="flex flex-col gap-8">

@@ -25,14 +25,14 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Harroun — Tech Executive Assistant & Operations Partner",
+  title: "Harroun | Tech Executive Assistant and Operations Partner",
   description:
-    "BSIT Cum Laude graduate and Tech EA based in Bulacan, Philippines. 500 hours of administrative & data operations experience combined with Google Workspace, MS 365, and AI tools.",
+    "BSIT Cum Laude graduate and Tech EA based in Bulacan, Philippines. 500 hours of administrative and data operations experience with Google Workspace, MS 365, and AI tools.",
   metadataBase: new URL("https://harrounnorwood.dev"),
   openGraph: {
-    title: "Harroun — Tech Executive Assistant & Operations Partner",
+    title: "Harroun | Tech Executive Assistant and Operations Partner",
     description:
-      "Executive Assistant with a tech-savvy mindset. I combine traditional EA skills with IT fluency to manage inboxes, process data, and keep operations running smoothly.",
+      "Executive Assistant with a tech savvy mindset. I combine traditional EA skills with IT fluency to manage inboxes, process data, and keep operations running smoothly.",
     url: "https://harrounnorwood.dev",
     siteName: "Harroun Norwood Portfolio",
     locale: "en_US",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Harroun — Tech Executive Assistant & Operations Partner",
+    title: "Harroun | Tech Executive Assistant and Operations Partner",
     description:
-      "Executive Assistant based in Bulacan, Philippines. Google Workspace, MS 365, AI tools, and technical background to keep your business moving forward.",
+      "Executive Assistant based in Bulacan, Philippines. Google Workspace, MS 365, AI tools, and a technical background to keep your business moving forward.",
     creator: "@harrounnorwood",
   },
   keywords: [
@@ -75,7 +75,7 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
       <body className="font-body text-ink antialiased">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}
         </ThemeProvider>
       </body>
