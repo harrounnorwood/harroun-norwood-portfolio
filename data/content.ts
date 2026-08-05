@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // All of the words on this site live here. Edit this file to make the
 // portfolio yours. You shouldn't need to touch the components for basic
-// updates. Anything still marked "EDIT ME" needs a link you haven't added yet.
+// updates.
 // ---------------------------------------------------------------------------
 
 export const profile = {

@@ -40,8 +40,6 @@ npm run dev
 data/content.ts
 ```
 
-Open it and fill in anything marked `// EDIT ME`:
-
 | Field | What to update |
 |---|---|
 | `profile.name` | Your full name |

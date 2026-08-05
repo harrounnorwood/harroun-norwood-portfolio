@@ -127,23 +127,23 @@ export default function Hero() {
               className="group relative w-full max-w-[300px] rounded-2xl border border-canvasLine bg-surface p-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_34px_rgba(76,95,213,0.08)] transition-shadow duration-300 dark:border-dark-line dark:bg-dark-surface dark:shadow-none"
             >
               {/* Image frame for hover reveal */}
-              <div className="relative aspect-square overflow-hidden rounded-xl border border-canvasLine dark:border-dark-line">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-canvasLine bg-[#11131a] sm:aspect-[4/5] dark:border-dark-line dark:bg-[#11131a]">
                 {/* Default image fades out on hover */}
                 <Image
                   src="/harroun-dark.jpg"
                   alt="Harroun Patilano Norwood"
                   fill
-                  sizes="(max-width: 768px) 300px, 300px"
+                  sizes="(max-width: 640px) 85vw, (max-width: 768px) 300px, 300px"
                   priority
-                  className="object-cover transition-all duration-500 ease-in-out group-hover:opacity-0 group-hover:scale-105"
+                  className="object-contain object-center transition-all duration-500 ease-in-out group-hover:opacity-0 group-hover:scale-105"
                 />
                 {/* Hover image fades in on hover */}
                 <Image
                   src="/harroun-light.jpg"
                   alt="Harroun Patilano Norwood alternate photo"
                   fill
-                  sizes="(max-width: 768px) 300px, 300px"
-                  className="object-cover opacity-0 scale-[1.05] transition-all duration-500 ease-in-out group-hover:opacity-100 group-hover:scale-100"
+                  sizes="(max-width: 640px) 85vw, (max-width: 768px) 300px, 300px"
+                  className="object-contain object-center opacity-0 scale-[1.05] transition-all duration-500 ease-in-out group-hover:opacity-100 group-hover:scale-100"
                 />
               </div>
 
