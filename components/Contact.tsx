@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Linkedin, Github, ArrowUpRight } from "lucide-react";
+import { Mail, Linkedin, Github, Phone, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { contact, profile } from "@/data/content";
 import FadeUp from "./FadeUp";
@@ -53,6 +53,32 @@ export default function Contact() {
                       Email
                     </p>
                     <p className="text-sm font-semibold text-ink dark:text-dark-ink">{profile.email}</p>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  size={16}
+                  className="text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-action dark:text-dark-muted"
+                />
+              </motion.a>
+            </FadeUp>
+
+            {/* Phone / WhatsApp */}
+            <FadeUp delay={0.13}>
+              <motion.a
+                href={`https://wa.me/${profile.phone.replace(/\D/g, "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -1 }}
+                transition={{ duration: 0.18, ease: [0.25, 0.8, 0.25, 1] }}
+                className={linkClass}
+              >
+                <div className="flex items-center gap-3">
+                  <Phone size={18} className="text-action" />
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-muted dark:text-dark-muted">
+                      WhatsApp / Phone
+                    </p>
+                    <p className="text-sm font-semibold text-ink dark:text-dark-ink">{profile.phone}</p>
                   </div>
                 </div>
                 <ArrowUpRight

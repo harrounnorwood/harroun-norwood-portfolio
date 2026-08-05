@@ -2,10 +2,10 @@
 
 import {
   Inbox,
-  Workflow,
   Database,
-  Search,
-  FileText,
+  FolderOpen,
+  Bot,
+  BarChart2,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -15,10 +15,10 @@ import FadeUp from "./FadeUp";
 
 const iconMap: Record<string, LucideIcon> = {
   Inbox,
-  Workflow,
   Database,
-  Search,
-  FileText,
+  FolderOpen,
+  Bot,
+  BarChart2,
   Users,
 };
 
@@ -59,8 +59,14 @@ export default function Services() {
                   transition={{ duration: 0.18, ease: [0.25, 0.8, 0.25, 1] }}
                   className="group flex h-full flex-col rounded-xl border border-canvasLine bg-canvas p-5 dark:border-dark-line dark:bg-dark-canvas"
                 >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-actionSoft transition-colors duration-200 group-hover:bg-action/15 dark:bg-dark-actionSoft">
-                    {Icon && <Icon size={18} className="text-action" />}
+                  {/* Icon + number row */}
+                  <div className="mb-4 flex items-center justify-between">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-actionSoft transition-colors duration-200 group-hover:bg-action/15 dark:bg-dark-actionSoft">
+                      {Icon && <Icon size={18} className="text-action" />}
+                    </div>
+                    <span className="font-mono text-[11px] font-semibold text-muted/40 dark:text-dark-muted/40">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                   </div>
                   <h3 className="mb-2 text-sm font-bold leading-snug text-ink dark:text-dark-ink">
                     {svc.title}

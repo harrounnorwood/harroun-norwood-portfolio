@@ -78,6 +78,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-action opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-action" />
           </span>
           <span className="font-mono text-xs text-muted dark:text-dark-muted">

@@ -13,15 +13,15 @@ export const profile = {
   location: "Baliwag, Bulacan, Philippines",
   availability: "Available for full-time work",
   tagline:
-    "I handle the operations so you can focus on growth. From inbox zero to seamless scheduling — I'm the behind-the-scenes partner that keeps your business moving forward.",
+    "Tech-savvy BSIT graduate with 500 hours of hands-on administrative and data operations experience, I combine Google Workspace, Microsoft 365, and AI tools to keep your operations running smoothly while you focus on growth.",
   email: "harrounnorwood@gmail.com",
   phone: "+63 930 756 1163",
-  resumeUrl: "/resume.pdf", // EDIT ME: drop your resume PDF into /public/
+  resumeUrl: "/Harroun_Norwood_Resume_Updated.pdf",
   socials: {
     linkedin: "https://www.linkedin.com/in/harroun-norwood-a92911422/",
     github: "https://github.com/harrounnorwood",
-    upwork: "https://www.upwork.com/freelancers/~yourid", // EDIT ME
-    onlinejobs: "https://www.onlinejobs.ph/", // EDIT ME: add your full profile link
+    upwork: "https://www.upwork.com/freelancers/~01f00636cbeaab5bdc?mp_source=share",
+    onlinejobs: "https://www.onlinejobs.ph/jobseekers/info/5178095",
   },
 };
 
@@ -37,26 +37,34 @@ export const nav = [
 // Nodes for the hero "workflow" diagram.
 export const workflowNodes = [
   {
+    step: "01",
     tag: "RECEIVE",
     tagType: "trigger" as const,
+    icon: "Inbox",
     title: "Task or request arrives",
     detail: "Email, Slack message, or form submission lands",
   },
   {
+    step: "02",
     tag: "MANAGE",
     tagType: "action" as const,
+    icon: "SlidersHorizontal",
     title: "Handled, scheduled & tracked",
     detail: "Sorted, replied to, or logged without you lifting a finger",
   },
   {
+    step: "03",
     tag: "DELIVER",
     tagType: "action" as const,
+    icon: "Send",
     title: "Report, SOP, or summary ready",
     detail: "Formatted exactly how you like, on time, every time",
   },
   {
+    step: "04",
     tag: "RESULT",
     tagType: "trigger" as const,
+    icon: "Sparkles",
     title: "You focus on what matters",
     detail: "More hours for decisions only you can make",
   },
@@ -65,14 +73,14 @@ export const workflowNodes = [
 export const about = {
   heading: "The assistant who keeps everything on track",
   paragraphs: [
-    "I'm Harroun — a tech-forward Executive Assistant. I combine traditional administrative support with an IT background to build systems that save teams time and eliminate manual work.",
-    "What sets me apart is a builder mindset: if I perform a repetitive task three times, I automate it using tools like Make.com, n8n, or Google Apps Script. During my public sector OJT, I managed daily data encoding projects, routed official division documents, and kept digital systems running efficiently.",
-    "Whether you're a founder, consultant, or scaling team — if you need a reliable, proactive partner to manage inbox zero, schedule calendar conflicts, and document your processes, I'm ready to jump in.",
+    "I'm Harroun — a tech-savvy BSIT graduate pursuing a remote Executive Assistant / Virtual Assistant role. I bring hands-on experience in administrative support and data operations from a 500-hour government internship, where I managed high-volume data encoding, routed official documents between divisions, and rebuilt filing systems that cut search time for the whole office.",
+    "I'm skilled in Google Workspace, Microsoft 365, and digital filing systems, with a strong habit of accuracy on repetitive, detail-heavy tasks. Quick to learn new tools, I'm comfortable managing multiple priorities in a fast-paced environment and if I perform a task three times, I look for a way to automate it.",
+    "Whether you're a founder, consultant, or scaling team — I'm ready to hit the ground running on inbox zero, calendar management, research, and building the systems that keep your day-to-day operations running without friction.",
   ],
   highlights: [
     { label: "Based in", value: "Baliwag, Bulacan, PH (GMT+8)" },
-    { label: "Graduating", value: "July 2026 · Cum Laude · BSIT" },
-    { label: "Working style", value: "Async-friendly, proactive, documents everything" },
+    { label: "Education", value: "BSIT · Cum Laude · Baliwag Polytechnic College" },
+    { label: "Working style", value: "Async-friendly, detail-oriented, documents everything" },
   ],
 };
 
@@ -85,39 +93,39 @@ export const services = [
     tools: "Gmail · Google Calendar · Outlook · Calendly",
   },
   {
-    icon: "Search",
-    title: "Research & competitive analysis",
-    description:
-      "Need to know your market, vet a vendor, or find the right tool? I deliver structured, decision-ready research summaries — not walls of raw text — so you can act fast.",
-    tools: "Google Workspace · Notion · Microsoft 365",
-  },
-  {
-    icon: "FileText",
-    title: "SOPs, docs & checklists",
-    description:
-      "I document processes as I learn them, so nothing lives only in someone's head. Handoffs become painless and your team can onboard new people without reinventing the wheel.",
-    tools: "Notion · Google Docs · Microsoft Word · Loom",
-  },
-  {
     icon: "Database",
-    title: "Data entry & CRM maintenance",
+    title: "Data entry & validation",
     description:
-      "Accurate, structured data entry and ongoing upkeep for your CRM, spreadsheets, or database — with light scripting to handle the repetitive parts automatically.",
-    tools: "Airtable · Notion · HubSpot · Google Sheets",
+      "High-volume, accurate data entry and validation — the kind of work I did across hundreds of government records during my 500-hour internship. Structured, consistent, and error-free.",
+    tools: "Google Sheets · Microsoft Excel · Google Forms · Notion",
   },
   {
-    icon: "Workflow",
-    title: "Automation & systems setup",
+    icon: "FolderOpen",
+    title: "Document processing & digital filing",
     description:
-      "I connect the tools you already use so information flows between them on its own. Less copy-paste, fewer dropped balls, more time back in your day.",
-    tools: "Make.com · n8n · Zapier · Google Apps Script",
+      "I route, sort, and maintain both digital and physical records so nothing gets lost. I rebuilt filing systems from scratch during my OJT, cutting the time staff spent searching for documents.",
+    tools: "Google Drive · Google Docs · Microsoft Word · Canva",
+  },
+  {
+    icon: "Bot",
+    title: "AI-assisted research & drafting",
+    description:
+      "I use ChatGPT, Claude, and Gemini to accelerate research, summarize information, and draft polished written outputs — from email replies to reports — exactly how you need them.",
+    tools: "ChatGPT · Claude · Gemini · Prompt Engineering",
+  },
+  {
+    icon: "BarChart2",
+    title: "Report & presentation preparation",
+    description:
+      "I turn raw data into clean, formatted reports and presentations on request — whether that's an Excel summary, a Word document, or a Canva deck your team is proud to share.",
+    tools: "Microsoft Excel · Microsoft Word · Canva · Google Docs",
   },
   {
     icon: "Users",
     title: "Project & task coordination",
     description:
       "I track moving parts, follow up with stakeholders, update project boards, and make sure nothing slips through the cracks — so you always know where things stand.",
-    tools: "Notion · ClickUp · Trello · Asana · Slack",
+    tools: "Notion · ClickUp · Trello · Slack · Microsoft Teams",
   },
 ];
 
@@ -132,40 +140,42 @@ export const stack = [
       "Slack",
       "Zoom",
       "Microsoft Teams",
+      "Google Chat",
     ],
   },
   {
     category: "Productivity & project management",
     items: [
-      "Notion",
-      "Airtable",
-      "ClickUp",
-      "Trello",
-      "Asana",
       "Google Workspace",
       "Microsoft 365",
+      "Notion",
+      "Trello",
+      "ClickUp",
+      "Canva",
+      "Google Docs",
     ],
   },
   {
-    category: "Automation & AI tools",
+    category: "AI tools & prompt engineering",
     items: [
-      "Make.com",
-      "n8n",
-      "Zapier",
-      "Google Apps Script",
       "ChatGPT",
       "Claude AI",
       "Gemini",
+      "Prompt Engineering",
+      "AI-assisted research",
     ],
   },
   {
-    category: "Tech & development",
+    category: "Technical",
     items: [
+      "JavaScript",
       "Node.js",
-      "REST APIs",
+      "Express.js",
+      "React",
       "MongoDB",
-      "Google Sheets (advanced)",
+      "REST APIs",
       "Git / GitHub",
+      "Postman",
     ],
   },
 ];
@@ -173,11 +183,11 @@ export const stack = [
 // Reverse-chronological order.
 export const experience = [
   {
-    period: "April 2026",
+    period: "January – April 2026",
     title: "Administrative & Data Operations Intern",
-    org: "BENRO — Natural Resources Management Division",
+    org: "Natural Resources Management Division, BENRO",
     description:
-      "Completed 500 hours of OJT managing data encoding and validation for NRMD Accreditation Sticker 2026 records — plate numbers, OR numbers, client details — across thousands of entries. Processed and routed official documents between divisions and partner government offices, maintained digital and physical filing systems, and created reports in Word, Excel, and Canva.",
+      "Completed 500 hours of OJT managing data encoding and validation for NRMD Accreditation Sticker 2026 records — plate numbers, OR numbers, client details — across hundreds of entries while maintaining consistent accuracy with minimal errors. Processed and routed official documents daily between divisions and partner government offices. Rebuilt filing systems for digital and physical office records, cutting staff search time. Produced Canva presentations and Excel/Word reports on request.",
     type: "work" as const,
   },
   {
@@ -185,27 +195,27 @@ export const experience = [
     title: "Back-End Programmer — Capstone Project",
     org: "Baliwag Polytechnic College",
     description:
-      "Built REST API routes using Node.js and Express for the Assist N Achieve International School Portal, a web-based school management system. Designed MongoDB collections for user accounts and enrollment records, and worked in an agile team with structured documentation.",
-    type: "work" as const,
+      "Built REST API routes using Node.js and Express for the Assist N Achieve International School Portal, a web-based school management system. Designed MongoDB collections for user accounts and enrollment records, implemented authentication and role-based access control, and collaborated in an agile team with structured documentation.",
+    type: "project" as const,
   },
   {
     period: "March 2025",
     title: "Back-End Programmer — IPT102 Project",
     org: "Baliwag Polytechnic College",
     description:
-      "Converted a frontend-only prototype into a full MERN-stack application for the Herdoza Fitness Gym Membership & Booking System. Built authentication, membership management, and booking endpoints; designed MongoDB schemas and connected the frontend for live data updates.",
+      "Converted a frontend-only prototype into a full MERN-stack application for the Herdoza Fitness Gym Membership & Booking System. Built authentication, membership management, and booking endpoints; designed MongoDB schemas; connected the frontend for live data updates; and tested endpoints with Postman.",
     type: "work" as const,
   },
   {
-    period: "Expected July 2026",
+    period: "July 2026",
     title: "BS Information Technology",
     org: "Baliwag Polytechnic College",
     description:
-      "Cum Laude. Focus on web development — REST APIs, MongoDB, and JavaScript across the stack. Technical depth that directly supports building and automating EA workflows.",
+      "Graduated Cum Laude. Focus on web development — REST APIs, MongoDB, and JavaScript across the stack. Technical depth that directly supports building and automating EA workflows.",
     type: "education" as const,
   },
   {
-    period: "2021 – 2022",
+    period: "2020 – 2022",
     title: "ICT – Programming (Senior High School)",
     org: "Next Generation Technological College",
     description:
@@ -216,36 +226,22 @@ export const experience = [
 
 export const projects = [
   {
-    title: "Automation Workflow — Inbox to Sheet",
-    description:
-      "A Make.com scenario that watches for new form submissions and emails, logs them, and categorizes entries into a structured Google Sheet automatically — eliminating manual copy-paste for lead and inquiry tracking.",
-    tags: ["Make.com", "Google Sheets", "Automation", "EA workflow"],
-    link: "",
-    linkLabel: "Add demo link",
-  },
-  {
     title: "Assist N Achieve — School Management Portal",
     description:
-      "Capstone project: a full web-based school management portal with REST API routes and MongoDB collections for user accounts, enrollment records, and data validation — built collaboratively with agile workflows and structured documentation.",
+      "Capstone project: a full web-based school management portal with REST API routes and MongoDB collections for user accounts, enrollment records, and data validation — built collaboratively with agile workflows, structured documentation, and role-based access control.",
     tags: ["Node.js", "Express.js", "MongoDB", "REST API", "Docs"],
-    link: "", // EDIT ME: add GitHub or live link
-    linkLabel: "Add GitHub link",
+    link: "",
+    linkLabel: "Not hosted",
+    status: "offline" as const,
   },
   {
     title: "Herdoza Fitness — Membership & Booking System",
     description:
-      "MERN-stack upgrade of a frontend-only prototype. Implemented user authentication, membership management, and booking endpoints with MongoDB schemas — wiring the frontend for live data updates.",
-    tags: ["Node.js", "React", "MongoDB", "MERN"],
-    link: "", // EDIT ME: add GitHub link
-    linkLabel: "Add GitHub link",
-  },
-  {
-    title: "Graduation Photo Microsite",
-    description:
-      "A Tagalog-language graduation site with a photo gallery and countdown — built as a personal project to sharpen frontend layout, typography, and responsive design skills.",
-    tags: ["Next.js", "HTML & CSS", "Design"],
-    link: "", // EDIT ME: add your live site link
-    linkLabel: "Add live link",
+      "MERN-stack upgrade of a frontend-only prototype. Implemented user authentication, membership management, and booking endpoints with MongoDB schemas — wiring the frontend for live data updates and testing all endpoints with Postman.",
+    tags: ["Node.js", "React", "MongoDB", "MERN", "Postman"],
+    link: "",
+    linkLabel: "Not hosted",
+    status: "offline" as const,
   },
 ];
 

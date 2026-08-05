@@ -25,14 +25,14 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Harroun — Tech EA & AI Automation Specialist",
+  title: "Harroun — Tech Executive Assistant & Operations Partner",
   description:
-    "BSIT student and Tech EA based in Bulacan, Philippines. I combine executive-assistant skills with Node.js, REST APIs, and automation tools (Make, n8n, Zapier) to take repetitive work off founders' plates.",
+    "BSIT Cum Laude graduate and Tech EA based in Bulacan, Philippines. 500 hours of administrative & data operations experience combined with Google Workspace, MS 365, and AI tools.",
   metadataBase: new URL("https://harrounnorwood.dev"),
   openGraph: {
-    title: "Harroun — Tech EA & AI Automation Specialist",
+    title: "Harroun — Tech Executive Assistant & Operations Partner",
     description:
-      "Executive Assistant with a builder mindset. I combine traditional EA skills with IT expertise to automate workflows, manage inboxes, and keep remote teams moving.",
+      "Executive Assistant with a tech-savvy mindset. I combine traditional EA skills with IT fluency to manage inboxes, process data, and keep operations running smoothly.",
     url: "https://harrounnorwood.dev",
     siteName: "Harroun Norwood Portfolio",
     locale: "en_US",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Harroun — Tech EA & AI Automation Specialist",
+    title: "Harroun — Tech Executive Assistant & Operations Partner",
     description:
-      "Executive Assistant based in the Philippines. MERN-stack background + automation tools (Make, n8n, Zapier) to handle the ops so you can focus on growth.",
+      "Executive Assistant based in Bulacan, Philippines. Google Workspace, MS 365, AI tools, and technical background to keep your business moving forward.",
     creator: "@harrounnorwood",
   },
   keywords: [
@@ -50,13 +50,12 @@ export const metadata: Metadata = {
     "Virtual Assistant",
     "EA Philippines",
     "Remote EA",
-    "Automation",
-    "Make.com",
-    "n8n",
-    "Zapier",
+    "Data Operations",
     "Google Workspace",
+    "Microsoft 365",
     "Notion",
-    "MERN stack",
+    "AI Tools",
+    "BSIT Cum Laude",
   ],
   robots: {
     index: true,

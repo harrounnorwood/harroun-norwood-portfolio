@@ -3,13 +3,13 @@
 import { stack } from "@/data/content";
 import FadeUp from "./FadeUp";
 
-// Flatten all tools into one list for the marquee
+// Split tools into two rows for double marquee
 const allTools = stack.flatMap((g) => g.items);
+// Row 1: first half-ish tools, Row 2: rest — both duplicated for seamless loop
+const row1Tools = [...allTools, ...allTools];
+const row2Tools = [...[...allTools].reverse(), ...[...allTools].reverse()];
 
 export default function Stack() {
-  // Duplicate for seamless infinite loop
-  const marqueeItems = [...allTools, ...allTools];
-
   return (
     <section id="stack" className="px-6 py-20 md:px-12 md:py-28">
       <div className="mx-auto max-w-content">
@@ -25,22 +25,34 @@ export default function Stack() {
         </FadeUp>
         <FadeUp delay={0.1}>
           <p className="mb-10 text-base text-muted dark:text-dark-muted">
-            Across communication, project management, automation, and
-            development.
+            Across communication, project management, AI research, and development.
           </p>
         </FadeUp>
 
-        {/* Infinite marquee */}
+        {/* Double infinite marquee */}
         <FadeUp delay={0.14}>
-          <div className="marquee-track relative overflow-hidden rounded-2xl border border-canvasLine bg-surface py-5 dark:border-dark-line dark:bg-dark-surface">
+          <div className="marquee-track relative overflow-hidden rounded-2xl border border-canvasLine bg-surface py-4 dark:border-dark-line dark:bg-dark-surface">
             {/* Fade edge masks */}
             <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-surface to-transparent dark:from-dark-surface" />
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-surface to-transparent dark:from-dark-surface" />
 
-            <div className="flex animate-marquee gap-3 whitespace-nowrap">
-              {marqueeItems.map((item, i) => (
+            {/* Row 1 — left to right */}
+            <div className="flex animate-marquee gap-3 whitespace-nowrap pb-3">
+              {row1Tools.map((item, i) => (
                 <span
-                  key={`${item}-${i}`}
+                  key={`r1-${item}-${i}`}
+                  className="inline-flex shrink-0 items-center rounded-full border border-canvasLine bg-canvas px-4 py-2 font-mono text-xs font-medium text-ink dark:border-dark-line dark:bg-dark-canvas dark:text-dark-ink"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+
+            {/* Row 2 — right to left (reverse) */}
+            <div className="flex animate-marquee-reverse gap-3 whitespace-nowrap">
+              {row2Tools.map((item, i) => (
+                <span
+                  key={`r2-${item}-${i}`}
                   className="inline-flex shrink-0 items-center rounded-full border border-canvasLine bg-canvas px-4 py-2 font-mono text-xs font-medium text-ink dark:border-dark-line dark:bg-dark-canvas dark:text-dark-ink"
                 >
                   {item}

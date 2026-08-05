@@ -24,8 +24,8 @@ export default function Experience() {
         </FadeUp>
 
         <div className="relative">
-          {/* Vertical rail */}
-          <div className="absolute left-5 top-0 h-full w-px bg-canvasLine dark:bg-dark-line" />
+          {/* Vertical rail — fades out at bottom */}
+          <div className="absolute left-5 top-0 h-[calc(100%-2rem)] w-px bg-gradient-to-b from-canvasLine via-canvasLine to-transparent dark:from-dark-line dark:via-dark-line" />
 
           <ol className="flex flex-col gap-8">
             {experience.map((item, i) => (
@@ -52,15 +52,15 @@ export default function Experience() {
                     whileHover={{ x: 2 }}
                     transition={{ duration: 0.18, ease: [0.25, 0.8, 0.25, 1] }}
                   >
-                    <div className="mb-1 flex flex-wrap items-baseline gap-2">
+                    <div className="mb-1 flex flex-wrap items-center gap-2">
                       <h3 className="text-sm font-bold text-ink dark:text-dark-ink md:text-base">
                         {item.title}
                       </h3>
-                      <span className="text-sm font-medium text-action">
-                        {item.org}
-                      </span>
                     </div>
-                    <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-muted dark:text-dark-muted">
+                    <span className="text-sm font-medium text-action">
+                      {item.org}
+                    </span>
+                    <p className="mb-2 mt-0.5 font-mono text-[11px] uppercase tracking-widest text-muted dark:text-dark-muted">
                       {item.period}
                     </p>
                     <p className="text-sm leading-relaxed text-muted dark:text-dark-muted">
