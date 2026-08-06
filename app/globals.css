@@ -15,8 +15,10 @@ html {
 body {
   background-color: #F4F6FB;
   color: #161A2B;
-  background-image: radial-gradient(circle, #D9E0F2 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-image:
+    radial-gradient(circle at top, rgba(76, 95, 213, 0.08), transparent 42%),
+    radial-gradient(circle at bottom right, rgba(255, 107, 74, 0.06), transparent 34%);
+  background-attachment: fixed;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -24,8 +26,10 @@ body {
 html.dark body {
   background-color: #0D0F1A;
   color: #E8ECF7;
-  background-image: radial-gradient(circle, #1E2338 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-image:
+    radial-gradient(circle at top, rgba(76, 95, 213, 0.14), transparent 42%),
+    radial-gradient(circle at bottom right, rgba(255, 107, 74, 0.08), transparent 34%);
+  background-attachment: fixed;
 }
 
 /* Visible keyboard focus everywhere */
