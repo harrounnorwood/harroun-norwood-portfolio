@@ -135,7 +135,8 @@ export default function Hero() {
                   fill
                   sizes="(max-width: 640px) 85vw, (max-width: 768px) 300px, 300px"
                   priority
-                  className="object-contain object-center transition-all duration-500 ease-in-out group-hover:opacity-0 group-hover:scale-105"
+                  className="object-cover object-center transition-all duration-500 ease-in-out group-hover:opacity-0 group-hover:scale-105"
+                  style={{ objectPosition: "50% 18%" }}
                 />
                 {/* Hover image fades in on hover */}
                 <Image
@@ -143,7 +144,8 @@ export default function Hero() {
                   alt="Harroun Patilano Norwood alternate photo"
                   fill
                   sizes="(max-width: 640px) 85vw, (max-width: 768px) 300px, 300px"
-                  className="object-contain object-center opacity-0 scale-[1.05] transition-all duration-500 ease-in-out group-hover:opacity-100 group-hover:scale-100"
+                  className="object-cover object-center opacity-0 scale-[1.05] transition-all duration-500 ease-in-out group-hover:opacity-100 group-hover:scale-100"
+                  style={{ objectPosition: "50% 18%" }}
                 />
               </div>
 

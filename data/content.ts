@@ -73,7 +73,7 @@ export const workflowNodes = [
 export const about = {
   heading: "The assistant who keeps everything on track",
   paragraphs: [
-    "I'm Harroun, a tech savvy BSIT graduate pursuing a remote Executive Assistant and Virtual Assistant role. I bring hands-on experience in administrative support and data operations from a 500-hour government internship, where I managed high-volume data encoding, routed official documents between divisions, and rebuilt filing systems that cut search time for the whole office.",
+    "I'm Harroun, a tech savvy BSIT graduate pursuing a full time remote Executive Assistant or a Virtual Assistant role. I bring hands-on experience in administrative support and data operations from a 500-hour government internship, where I managed high-volume data encoding, routed official documents between divisions, and rebuilt filing systems that cut search time for the whole office.",
     "I'm skilled in Google Workspace, Microsoft 365, and digital filing systems, with a strong habit of accuracy on repetitive, detail-heavy tasks. I learn new tools quickly, stay comfortable with multiple priorities in a fast-paced environment, and look for ways to automate anything I do three times.",
     "Whether you're a founder, consultant, or scaling team, I'm ready to hit the ground running on inbox zero, calendar management, research, and building the systems that keep your day to day operations running without friction.",
   ],
