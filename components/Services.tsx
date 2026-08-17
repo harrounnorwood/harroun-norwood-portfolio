@@ -59,14 +59,11 @@ export default function Services() {
                   transition={{ duration: 0.18, ease: [0.25, 0.8, 0.25, 1] }}
                   className="group flex h-full flex-col rounded-xl border border-canvasLine bg-canvas p-5 dark:border-dark-line dark:bg-dark-canvas"
                 >
-                  {/* Icon + number row */}
-                  <div className="mb-4 flex items-center justify-between">
+                  {/* Left accent bar + icon row — replaces generic 01/02/03 */}
+                  <div className="mb-4 flex items-center gap-3">
                     <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-actionSoft transition-colors duration-200 group-hover:bg-action/15 dark:bg-dark-actionSoft">
                       {Icon && <Icon size={18} className="text-action" />}
                     </div>
-                    <span className="font-mono text-[11px] font-semibold text-muted/40 dark:text-dark-muted/40">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                   </div>
                   <h3 className="mb-2 text-sm font-bold leading-snug text-ink dark:text-dark-ink">
                     {svc.title}
@@ -74,7 +71,10 @@ export default function Services() {
                   <p className="mb-4 flex-1 text-sm leading-relaxed text-muted dark:text-dark-muted">
                     {svc.description}
                   </p>
-                  <p className="font-mono text-[11px] text-muted dark:text-dark-muted">{svc.tools}</p>
+                  {/* Tools row with a left border accent */}
+                  <div className="border-l-2 border-action/30 pl-3 dark:border-action/20">
+                    <p className="font-mono text-[11px] text-muted dark:text-dark-muted">{svc.tools}</p>
+                  </div>
                 </motion.div>
               </FadeUp>
             );

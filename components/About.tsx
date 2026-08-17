@@ -4,6 +4,13 @@ import { about } from "@/data/content";
 import FadeUp from "./FadeUp";
 import { motion } from "framer-motion";
 
+// Key stats that break up the wall of text and add visual weight
+const stats = [
+  { value: "500+", label: "OJT hours" },
+  { value: "Cum Laude", label: "BSIT graduate" },
+  { value: "GMT+8", label: "Baliwag, PH" },
+];
+
 export default function About() {
   return (
     <section id="about" className="px-6 py-20 md:px-12 md:py-28">
@@ -23,9 +30,26 @@ export default function About() {
                 {about.heading}
               </h2>
             </FadeUp>
+
+            {/* Pull-out stats row — breaks the wall of text visually */}
+            <FadeUp delay={0.09}>
+              <div className="mb-8 flex flex-wrap gap-6 border-y border-canvasLine py-5 dark:border-dark-line">
+                {stats.map((s) => (
+                  <div key={s.label} className="flex flex-col">
+                    <span className="font-display text-2xl font-extrabold text-ink dark:text-dark-ink">
+                      {s.value}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-muted dark:text-dark-muted">
+                      {s.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </FadeUp>
+
             <div className="space-y-4">
               {about.paragraphs.map((p, i) => (
-                <FadeUp key={i} delay={0.1 + i * 0.08}>
+                <FadeUp key={i} delay={0.14 + i * 0.07}>
                   <p className="text-base leading-relaxed text-muted dark:text-dark-muted md:text-lg">
                     {p}
                   </p>

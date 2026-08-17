@@ -15,9 +15,14 @@ export default function Projects() {
           </p>
         </FadeUp>
         <FadeUp delay={0.05}>
-          <h2 className="mb-12 font-display text-3xl font-bold text-ink dark:text-dark-ink md:text-4xl">
-            Things I&apos;ve built
-          </h2>
+          <div className="mb-12 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-display text-3xl font-bold text-ink dark:text-dark-ink md:text-4xl">
+              Things I&apos;ve built
+            </h2>
+            <span className="font-mono text-xs text-muted dark:text-dark-muted">
+              Capstone &amp; academic projects
+            </span>
+          </div>
         </FadeUp>
 
         <div className="flex flex-col gap-5">
@@ -30,9 +35,15 @@ export default function Projects() {
               >
                 {/* Top row: title + status */}
                 <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-                  <h3 className="text-base font-bold text-ink dark:text-dark-ink md:text-lg">
-                    {proj.title}
-                  </h3>
+                  <div>
+                    <h3 className="text-base font-bold text-ink dark:text-dark-ink md:text-lg">
+                      {proj.title}
+                    </h3>
+                    {/* Role context — humanizes the card */}
+                    <p className="mt-0.5 font-mono text-[11px] uppercase tracking-widest text-action">
+                      Back End Programmer
+                    </p>
+                  </div>
                   {proj.status === "offline" && (
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-muted/20 bg-muted/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-muted/70 dark:border-dark-muted/20 dark:bg-dark-muted/10 dark:text-dark-muted/60">
                       <WifiOff size={10} />

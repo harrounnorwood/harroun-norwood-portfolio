@@ -3,11 +3,32 @@
 import { stack } from "@/data/content";
 import FadeUp from "./FadeUp";
 
-// Split tools into two rows for double marquee
-const allTools = stack.flatMap((g) => g.items);
-// Row 1 and row 2 are duplicated for a seamless loop
-const row1Tools = [...allTools, ...allTools];
-const row2Tools = [...[...allTools].reverse(), ...[...allTools].reverse()];
+// Map each tool to its category index for subtle color variation
+const categoryColors = [
+  // category 0: communication — neutral/default
+  { pill: "", dot: "" },
+  // category 1: productivity — warm amber tint
+  {
+    pill: "border-amber-200/60 bg-amber-50/60 text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300",
+    dot: "",
+  },
+  // category 2: AI tools — violet tint
+  {
+    pill: "border-violet-200/60 bg-violet-50/60 text-violet-900 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300",
+    dot: "",
+  },
+  // category 3: technical — action tint
+  {
+    pill: "border-action/20 bg-actionSoft/60 text-action dark:border-action/20 dark:bg-dark-actionSoft dark:text-blue-300",
+    dot: "",
+  },
+];
+
+// Build a flat list tagging each tool with its category index
+const taggedTools = stack.flatMap((g, gi) => g.items.map((item) => ({ item, ci: gi })));
+// Duplicate for seamless marquee
+const row1 = [...taggedTools, ...taggedTools];
+const row2 = [...[...taggedTools].reverse(), ...[...taggedTools].reverse()];
 
 export default function Stack() {
   return (
@@ -38,10 +59,13 @@ export default function Stack() {
 
             {/* Row 1 left to right */}
             <div className="flex animate-marquee gap-3 whitespace-nowrap pb-3">
-              {row1Tools.map((item, i) => (
+              {row1.map(({ item, ci }, i) => (
                 <span
                   key={`r1-${item}-${i}`}
-                  className="inline-flex shrink-0 items-center rounded-full border border-canvasLine bg-canvas px-4 py-2 font-mono text-xs font-medium text-ink dark:border-dark-line dark:bg-dark-canvas dark:text-dark-ink"
+                  className={`inline-flex shrink-0 items-center rounded-full border px-4 py-2 font-mono text-xs font-medium transition-colors duration-150 ${
+                    categoryColors[ci]?.pill ||
+                    "border-canvasLine bg-canvas text-ink dark:border-dark-line dark:bg-dark-canvas dark:text-dark-ink"
+                  }`}
                 >
                   {item}
                 </span>
@@ -50,10 +74,13 @@ export default function Stack() {
 
             {/* Row 2 right to left (reverse) */}
             <div className="flex animate-marquee-reverse gap-3 whitespace-nowrap">
-              {row2Tools.map((item, i) => (
+              {row2.map(({ item, ci }, i) => (
                 <span
                   key={`r2-${item}-${i}`}
-                  className="inline-flex shrink-0 items-center rounded-full border border-canvasLine bg-canvas px-4 py-2 font-mono text-xs font-medium text-ink dark:border-dark-line dark:bg-dark-canvas dark:text-dark-ink"
+                  className={`inline-flex shrink-0 items-center rounded-full border px-4 py-2 font-mono text-xs font-medium transition-colors duration-150 ${
+                    categoryColors[ci]?.pill ||
+                    "border-canvasLine bg-canvas text-ink dark:border-dark-line dark:bg-dark-canvas dark:text-dark-ink"
+                  }`}
                 >
                   {item}
                 </span>
@@ -74,7 +101,10 @@ export default function Stack() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="cursor-default rounded-md border border-canvasLine bg-surface px-3 py-1.5 font-mono text-xs font-medium text-ink transition-colors duration-150 hover:border-action/40 hover:bg-actionSoft dark:border-dark-line dark:bg-dark-surface dark:text-dark-ink dark:hover:border-action/30 dark:hover:bg-dark-actionSoft"
+                      className={`cursor-default rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors duration-150 hover:border-action/40 hover:bg-actionSoft dark:hover:border-action/30 dark:hover:bg-dark-actionSoft ${
+                        categoryColors[gi]?.pill ||
+                        "border-canvasLine bg-surface text-ink dark:border-dark-line dark:bg-dark-surface dark:text-dark-ink"
+                      }`}
                     >
                       {item}
                     </span>

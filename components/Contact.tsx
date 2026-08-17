@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Linkedin, Github, Phone, ArrowUpRight } from "lucide-react";
+import { Mail, Linkedin, Github, Phone, ArrowUpRight, CalendarDays } from "lucide-react";
 import { motion } from "framer-motion";
 import { contact, profile } from "@/data/content";
 import FadeUp from "./FadeUp";
@@ -22,7 +22,7 @@ export default function Contact() {
         </FadeUp>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
-          {/* Left: heading + description */}
+          {/* Left: heading + description + Calendly CTA */}
           <div>
             <FadeUp delay={0.05}>
               <h2 className="mb-4 font-display text-3xl font-bold text-ink dark:text-dark-ink md:text-4xl lg:text-5xl">
@@ -33,6 +33,51 @@ export default function Contact() {
               <p className="text-base leading-relaxed text-muted dark:text-dark-muted md:text-lg">
                 {contact.description}
               </p>
+            </FadeUp>
+
+            {/* Calendly CTA — hero-level booking card */}
+            <FadeUp delay={0.2}>
+              <div className="mt-8">
+                <motion.a
+                  href={profile.socials.calendly}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -3, scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: [0.25, 0.8, 0.25, 1] }}
+                  id="calendly-book-call-btn"
+                  className="group relative flex items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-action via-[#6272e8] to-[#7c8ff5] px-6 py-5 shadow-[0_8px_32px_rgba(76,95,213,0.35)] transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(76,95,213,0.5)]"
+                >
+                  {/* Shimmer sweep on hover */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
+
+                  <div className="flex items-center gap-4">
+                    {/* Pulsing calendar icon */}
+                    <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-xl bg-white/30 opacity-50" />
+                      <CalendarDays size={22} className="relative text-white" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-white/70">
+                        Free 30-min call
+                      </p>
+                      <p className="text-base font-bold text-white">
+                        Book a Discovery Call
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="hidden text-sm font-semibold text-white/80 sm:block">
+                      via Calendly
+                    </span>
+                    <ArrowUpRight
+                      size={18}
+                      className="text-white/80 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                    />
+                  </div>
+                </motion.a>
+              </div>
             </FadeUp>
           </div>
 

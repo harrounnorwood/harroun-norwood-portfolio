@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { MessageCircle } from "lucide-react";
+import { CalendarDays } from "lucide-react";
+import { profile } from "@/data/content";
 
 export default function FloatingCTA() {
   const [visible, setVisible] = useState(false);
@@ -30,18 +31,21 @@ export default function FloatingCTA() {
     <AnimatePresence>
       {visible && (
         <motion.a
-          href="#contact"
+          href={profile.socials.calendly}
+          target="_blank"
+          rel="noopener noreferrer"
           initial={shouldReduceMotion ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.7, y: 20 }}
           animate={shouldReduceMotion ? { opacity: 1, scale: 1, y: 0 } : { opacity: 1, scale: 1, y: 0 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.7, y: 20 }}
           transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+          id="floating-cta-calendly"
           className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-action px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_32px_rgba(76,95,213,0.40)] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(76,95,213,0.55)]"
-          aria-label="Contact Harroun"
+          aria-label="Book a discovery call with Harroun"
         >
-          <MessageCircle size={16} />
-          <span>Let&apos;s talk</span>
+          <CalendarDays size={16} />
+          <span>Book a call</span>
         </motion.a>
       )}
     </AnimatePresence>

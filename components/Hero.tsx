@@ -86,11 +86,12 @@ export default function Hero() {
               transition={{ duration: 0.45, delay: 0.24, ease: [0.25, 0.8, 0.25, 1] }}
               className="mt-8 flex flex-wrap items-center gap-4"
             >
+              {/* Primary CTA — solid, no gradient */}
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-action to-[#7B5CF5] px-5 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(76,95,213,0.30)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(76,95,213,0.45)] active:translate-y-0"
+                className="inline-flex items-center gap-2 rounded-lg bg-action px-5 py-3 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(76,95,213,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3d50c4] hover:shadow-[0_6px_18px_rgba(76,95,213,0.38)] active:translate-y-0"
               >
-                Let&apos;s work together
+                Get in touch
                 <ArrowDownRight size={16} />
               </a>
               <a
@@ -157,12 +158,17 @@ export default function Hero() {
                 <p className="mt-0.5 font-mono text-[11px] font-semibold text-action uppercase tracking-wider">
                   Executive Assistant
                 </p>
-                
-                {/* Active indicator */}
-                <div className="mt-3 flex items-center gap-2 rounded-lg border border-action/15 bg-actionSoft/40 px-3 py-1.5 dark:border-action/20 dark:bg-dark-actionSoft/40">
-                  <span className="inline-flex h-2 w-2 rounded-full bg-action" />
-                  <span className="font-mono text-[10px] font-medium tracking-wider text-action uppercase">
-                    Open for remote roles
+
+                {/* Status chip — matches navbar pill */}
+                <div className="mt-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/60 bg-emerald-50/80 px-2.5 py-1 dark:border-emerald-500/20 dark:bg-emerald-500/10">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="animate-breathe absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    </span>
+                    <span className="font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
+                      Open for remote roles
+                    </span>
                   </span>
                 </div>
               </div>

@@ -18,9 +18,15 @@ export default function Experience() {
           </p>
         </FadeUp>
         <FadeUp delay={0.05}>
-          <h2 className="mb-12 font-display text-3xl font-bold text-ink dark:text-dark-ink md:text-4xl">
-            Background
+          {/* More specific heading — not just "Background" */}
+          <h2 className="mb-2 font-display text-3xl font-bold text-ink dark:text-dark-ink md:text-4xl">
+            Where I&apos;ve worked and studied
           </h2>
+        </FadeUp>
+        <FadeUp delay={0.08}>
+          <p className="mb-12 text-base text-muted dark:text-dark-muted">
+            Government internship, full-stack capstone projects, and a CS degree with honors.
+          </p>
         </FadeUp>
 
         <div className="relative">

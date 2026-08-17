@@ -40,6 +40,7 @@ const config: Config = {
         marquee: "marquee 28s linear infinite",
         "marquee-reverse": "marquee-reverse 28s linear infinite",
         "glow-pulse": "glow-pulse 6s ease-in-out infinite",
+        breathe: "breathe 2.8s ease-in-out infinite",
       },
       keyframes: {
         marquee: {
@@ -53,6 +54,10 @@ const config: Config = {
         "glow-pulse": {
           "0%, 100%": { opacity: "0.45", transform: "scale(1)" },
           "50%": { opacity: "0.7", transform: "scale(1.08)" },
+        },
+        breathe: {
+          "0%, 100%": { opacity: "0.55", transform: "scale(0.85)" },
+          "50%": { opacity: "1", transform: "scale(1.15)" },
         },
       },
 

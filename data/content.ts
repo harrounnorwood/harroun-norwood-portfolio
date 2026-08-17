@@ -22,6 +22,7 @@ export const profile = {
     github: "https://github.com/harrounnorwood",
     upwork: "https://www.upwork.com/freelancers/~01f00636cbeaab5bdc?mp_source=share",
     onlinejobs: "https://www.onlinejobs.ph/jobseekers/info/5178095",
+    calendly: "https://calendly.com/harrounnorwood/new-meeting",
   },
 };
 
