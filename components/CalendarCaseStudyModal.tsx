@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -21,6 +21,8 @@ import {
   Zap,
   Sliders,
   Compass,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { executiveCalendarCaseStudy, profile } from "@/data/content";
 
@@ -36,13 +38,36 @@ const toolIconMap: Record<string, typeof Calendar> = {
   MessageSquare,
 };
 
+const swipeConfidenceThreshold = 10000;
+const swipePower = (offset: number, velocity: number) => {
+  return Math.abs(offset) * velocity;
+};
+
 export default function CalendarCaseStudyModal({
   isOpen,
   onClose,
 }: CalendarCaseStudyModalProps) {
   const [activeTab, setActiveTab] = useState<"day" | "weekly" | "month">("day");
   const [isZoomed, setIsZoomed] = useState(false);
+  const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
   const data = executiveCalendarCaseStudy;
+
+  const views = data.showcaseViews;
+  const currentIndex = views.findIndex((v) => v.id === activeTab);
+
+  const handlePrev = useCallback((e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setSlideDirection(-1);
+    const nextIdx = (currentIndex - 1 + views.length) % views.length;
+    setActiveTab(views[nextIdx].id as "day" | "weekly" | "month");
+  }, [currentIndex, views]);
+
+  const handleNext = useCallback((e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setSlideDirection(1);
+    const nextIdx = (currentIndex + 1) % views.length;
+    setActiveTab(views[nextIdx].id as "day" | "weekly" | "month");
+  }, [currentIndex, views]);
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -57,7 +82,7 @@ export default function CalendarCaseStudyModal({
     };
   }, [isOpen]);
 
-  // Handle ESC key press
+  // Handle keyboard arrow and ESC navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -65,6 +90,12 @@ export default function CalendarCaseStudyModal({
           setIsZoomed(false);
         } else {
           onClose();
+        }
+      } else if (isZoomed) {
+        if (e.key === "ArrowLeft") {
+          handlePrev();
+        } else if (e.key === "ArrowRight") {
+          handleNext();
         }
       }
     };
@@ -74,10 +105,10 @@ export default function CalendarCaseStudyModal({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, isZoomed, onClose]);
+  }, [isOpen, isZoomed, onClose, handlePrev, handleNext]);
 
   const currentView =
-    data.showcaseViews.find((v) => v.id === activeTab) || data.showcaseViews[0];
+    views.find((v) => v.id === activeTab) || views[0];
 
   return (
     <>
@@ -339,7 +370,10 @@ export default function CalendarCaseStudyModal({
                       <div className="flex rounded-lg border border-canvasLine bg-canvas p-1 dark:border-dark-line dark:bg-dark-canvas">
                         <button
                           type="button"
-                          onClick={() => setActiveTab("day")}
+                          onClick={() => {
+                            setSlideDirection(1);
+                            setActiveTab("day");
+                          }}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
                             activeTab === "day"
                               ? "bg-action text-white shadow-sm"
@@ -351,7 +385,10 @@ export default function CalendarCaseStudyModal({
                         </button>
                         <button
                           type="button"
-                          onClick={() => setActiveTab("weekly")}
+                          onClick={() => {
+                            setSlideDirection(activeTab === "day" ? 1 : -1);
+                            setActiveTab("weekly");
+                          }}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
                             activeTab === "weekly"
                               ? "bg-action text-white shadow-sm"
@@ -363,7 +400,10 @@ export default function CalendarCaseStudyModal({
                         </button>
                         <button
                           type="button"
-                          onClick={() => setActiveTab("month")}
+                          onClick={() => {
+                            setSlideDirection(-1);
+                            setActiveTab("month");
+                          }}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
                             activeTab === "month"
                               ? "bg-action text-white shadow-sm"
@@ -655,7 +695,7 @@ export default function CalendarCaseStudyModal({
         )}
       </AnimatePresence>
 
-      {/* TOP-LEVEL FULL SCREEN LIGHTBOX ZOOM */}
+      {/* TOP-LEVEL FULL SCREEN LIGHTBOX ZOOM WITH SCROLL & SWIPE NAVIGATION */}
       <AnimatePresence>
         {isZoomed && (
           <motion.div
@@ -663,7 +703,7 @@ export default function CalendarCaseStudyModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[100] flex flex-col bg-black/95 p-4 sm:p-6 backdrop-blur-xl"
+            className="fixed inset-0 z-[100] flex flex-col justify-between bg-black/95 p-3 sm:p-5 backdrop-blur-xl"
             onClick={() => setIsZoomed(false)}
           >
             {/* Top Bar with Clear Controls */}
@@ -675,12 +715,15 @@ export default function CalendarCaseStudyModal({
                 <span className="rounded bg-action px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-white">
                   {currentView.badge}
                 </span>
-                <span className="text-base font-bold">{currentView.label}</span>
+                <span className="text-sm sm:text-base font-bold">{currentView.label}</span>
+                <span className="hidden rounded-full bg-white/10 px-2 py-0.5 font-mono text-[11px] text-white/70 md:inline-block">
+                  {currentIndex + 1} of {views.length}
+                </span>
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="hidden font-mono text-xs text-white/50 sm:inline-block">
-                  Press ESC or click anywhere to exit
+                <span className="hidden font-mono text-xs text-white/50 md:inline-block">
+                  Use ← / → arrows or swipe left/right
                 </span>
                 <button
                   type="button"
@@ -694,24 +737,96 @@ export default function CalendarCaseStudyModal({
               </div>
             </div>
 
-            {/* High-Resolution Full Image Viewer */}
+            {/* Main Image Viewer Area with Navigation Arrows & Swipe Support */}
             <div
-              className="relative flex-1 w-full flex items-center justify-center p-2 sm:p-4"
+              className="relative flex-1 w-full flex items-center justify-center overflow-hidden my-2"
               onClick={() => setIsZoomed(false)}
             >
-              <div
-                className="relative h-full w-full max-w-7xl max-h-[88vh]"
-                onClick={(e) => e.stopPropagation()}
+              {/* Left Navigation Arrow */}
+              <button
+                type="button"
+                onClick={handlePrev}
+                className="absolute left-2 sm:left-6 z-20 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-white/25 bg-black/60 text-white shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:border-action hover:bg-action active:scale-95"
+                aria-label="Previous view (Daily/Weekly/Monthly)"
               >
-                <Image
-                  src={currentView.image}
-                  alt={currentView.label}
-                  fill
-                  priority
-                  className="object-contain drop-shadow-2xl"
-                  sizes="100vw"
-                />
-              </div>
+                <ChevronLeft size={24} className="sm:size-7" />
+              </button>
+
+              {/* Right Navigation Arrow */}
+              <button
+                type="button"
+                onClick={handleNext}
+                className="absolute right-2 sm:right-6 z-20 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-white/25 bg-black/60 text-white shadow-xl backdrop-blur-md transition-all hover:scale-110 hover:border-action hover:bg-action active:scale-95"
+                aria-label="Next view (Daily/Weekly/Monthly)"
+              >
+                <ChevronRight size={24} className="sm:size-7" />
+              </button>
+
+              {/* Interactive Slide Container with Horizontal Drag / Swipe */}
+              <AnimatePresence initial={false} custom={slideDirection} mode="wait">
+                <motion.div
+                  key={currentView.id}
+                  custom={slideDirection}
+                  initial={{ opacity: 0, x: slideDirection * 60 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: slideDirection * -60 }}
+                  transition={{ duration: 0.22, ease: [0.25, 0.8, 0.25, 1] }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.25}
+                  onDragEnd={(_e, { offset, velocity }) => {
+                    const swipe = swipePower(offset.x, velocity.x);
+                    if (swipe < -swipeConfidenceThreshold || offset.x < -60) {
+                      handleNext();
+                    } else if (swipe > swipeConfidenceThreshold || offset.x > 60) {
+                      handlePrev();
+                    }
+                  }}
+                  className="relative h-full w-full max-w-7xl max-h-[82vh] cursor-grab active:cursor-grabbing select-none"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Image
+                    src={currentView.image}
+                    alt={currentView.label}
+                    fill
+                    priority
+                    draggable={false}
+                    className="object-contain drop-shadow-2xl pointer-events-none"
+                    sizes="100vw"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom View Switcher Pills */}
+            <div
+              className="flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-3"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {views.map((view, idx) => {
+                const isActive = activeTab === view.id;
+                return (
+                  <button
+                    key={view.id}
+                    type="button"
+                    onClick={() => {
+                      setSlideDirection(idx > currentIndex ? 1 : -1);
+                      setActiveTab(view.id as "day" | "weekly" | "month");
+                    }}
+                    className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-bold transition-all ${
+                      isActive
+                        ? "bg-action text-white shadow-lg ring-2 ring-white/40 scale-105"
+                        : "bg-white/10 text-white/70 hover:bg-white/20 hover:text-white"
+                    }`}
+                  >
+                    {view.id === "day" && <Clock size={13} />}
+                    {view.id === "weekly" && <CalendarRange size={13} />}
+                    {view.id === "month" && <CalendarDays size={13} />}
+                    <span>{view.id === "day" ? "Daily" : view.id === "weekly" ? "Weekly" : "Monthly"}</span>
+                    <span className="text-[10px] opacity-70">({idx + 1}/3)</span>
+                  </button>
+                );
+              })}
             </div>
           </motion.div>
         )}
@@ -719,3 +834,4 @@ export default function CalendarCaseStudyModal({
     </>
   );
 }
+
