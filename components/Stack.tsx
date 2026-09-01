@@ -19,7 +19,7 @@ const categoryColors = [
   },
   // category 3: technical — action tint
   {
-    pill: "border-action/20 bg-actionSoft/60 text-action dark:border-action/20 dark:bg-dark-actionSoft dark:text-blue-300",
+    pill: "border-action/20 bg-actionSoft/60 text-action dark:border-action/20 dark:bg-dark-actionSoft dark:text-yellow-300",
     dot: "",
   },
 ];

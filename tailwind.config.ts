@@ -9,24 +9,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        /* Light palette */
-        canvas: "#F4F6FB",
-        canvasLine: "#E1E7F5",
-        ink: "#161A2B",
-        muted: "#5C6580",
+        /* Light palette - Impeccable inspired */
+        canvas: "#FAFAF8",
+        canvasLine: "#E8E6E0",
+        ink: "#1A1816",
+        muted: "#6B6460",
         surface: "#FFFFFF",
-        trigger: "#FF6B4A",
-        triggerSoft: "#FFE6DD",
-        action: "#4C5FD5",
-        actionSoft: "#E7EAFB",
-        /* Dark palette */
-        "dark-canvas": "#0D0F1A",
-        "dark-surface": "#131725",
-        "dark-line": "#252A40",
-        "dark-ink": "#E8ECF7",
-        "dark-muted": "#8B93B5",
-        "dark-actionSoft": "#1C2050",
-        "dark-triggerSoft": "#2A1208",
+        trigger: "#B8860B",
+        triggerSoft: "#E6D5B0",
+        action: "#B8860B",
+        actionSoft: "#E6D5B0",
+        /* Dark palette - Deep black with gold accents */
+        "dark-canvas": "#0A0B0F",
+        "dark-surface": "#131318",
+        "dark-line": "#1F1F26",
+        "dark-ink": "#F5F5F3",
+        "dark-muted": "#A8A39D",
+        "dark-actionSoft": "#3D3318",
+        "dark-triggerSoft": "#3D3318",
       },
       fontFamily: {
         display: ["var(--font-jakarta)", "ui-sans-serif", "system-ui"],

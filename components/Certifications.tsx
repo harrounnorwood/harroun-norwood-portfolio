@@ -37,7 +37,7 @@ export default function Certifications() {
               <FadeUp key={cert.title} delay={0.08 + i * 0.06}>
                 <Tag
                   {...linkProps}
-                  whileHover={{ y: -1, boxShadow: "0 8px 20px 0 rgba(76,95,213,0.08)" }}
+                  whileHover={{ y: -1, boxShadow: "0 8px 20px 0 rgba(252,211,77,0.08)" }}
                   transition={{ duration: 0.18, ease: [0.25, 0.8, 0.25, 1] }}
                   className={`group flex items-start gap-4 rounded-xl border bg-surface px-5 py-4 dark:bg-dark-surface sm:max-w-sm ${
                     cert.link

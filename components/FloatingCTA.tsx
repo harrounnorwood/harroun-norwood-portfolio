@@ -41,7 +41,7 @@ export default function FloatingCTA() {
           whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
           id="floating-cta-calendly"
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-action px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_32px_rgba(76,95,213,0.40)] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(76,95,213,0.55)]"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-action px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_32px_rgba(184,134,11,0.40)] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(184,134,11,0.55)]"
           aria-label="Book a discovery call with Harroun"
         >
           <CalendarDays size={16} />

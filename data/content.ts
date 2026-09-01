@@ -85,6 +85,12 @@ export const about = {
   ],
 };
 
+export const heroStats = [
+  { value: "500+", label: "OJT hours" },
+  { value: "24h", label: "avg. response" },
+  { value: "100%", label: "remote-ready" },
+];
+
 export const services = [
   {
     icon: "Inbox",

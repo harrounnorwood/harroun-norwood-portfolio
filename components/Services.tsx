@@ -55,7 +55,7 @@ export default function Services() {
             return (
               <FadeUp key={svc.title} delay={0.08 + i * 0.06}>
                 <motion.div
-                  whileHover={{ y: -2, boxShadow: "0 10px 24px 0 rgba(76,95,213,0.08)" }}
+                  whileHover={{ y: -2, boxShadow: "0 10px 24px 0 rgba(252,211,77,0.08)" }}
                   transition={{ duration: 0.18, ease: [0.25, 0.8, 0.25, 1] }}
                   className="group flex h-full flex-col rounded-xl border border-canvasLine bg-canvas p-5 dark:border-dark-line dark:bg-dark-canvas"
                 >

@@ -46,7 +46,7 @@ export default function Contact() {
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.22, ease: [0.25, 0.8, 0.25, 1] }}
                   id="calendly-book-call-btn"
-                  className="group relative flex items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-action via-[#6272e8] to-[#7c8ff5] px-6 py-5 shadow-[0_8px_32px_rgba(76,95,213,0.35)] transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(76,95,213,0.5)]"
+                  className="group relative flex items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-action via-[#a67c0f] to-[#d4a574] px-6 py-5 text-white shadow-[0_8px_32px_rgba(184,134,11,0.35)] transition-shadow duration-300 hover:shadow-[0_16px_48px_rgba(184,134,11,0.5)]"
                 >
                   {/* Shimmer sweep on hover */}
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
