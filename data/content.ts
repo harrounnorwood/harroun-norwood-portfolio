@@ -231,24 +231,308 @@ export const experience = [
   },
 ];
 
+export const executiveCalendarCaseStudy = {
+  id: "executive-calendar-management",
+  title: "Executive Calendar Management",
+  badge: "SAMPLE CLIENT PROJECT",
+  role: "Executive Assistant",
+  category: "Executive Assistant",
+  shortDescription:
+    "Professional executive calendar planning and time-management system designed to organize meetings, protect focus time, and streamline an executive's workday.",
+  toolsText: "Google Calendar • Executive Support • Time Management",
+  tags: [
+    "Google Calendar",
+    "Google Workspace",
+    "Calendar Management",
+    "Executive Support",
+    "Time Management",
+  ],
+  thumbnail: "/calendar_weekly.png",
+  disclaimers: [
+    "Portfolio Demonstration",
+    "Simulated Executive Calendar",
+    "Sample Client Project",
+  ],
+  scenario: {
+    heading: "The Executive Scheduling Dilemma",
+    context:
+      "A fast-scaling tech executive with 35+ hours of back-to-back weekly meetings, facing cognitive overload, constant double-bookings, and zero uninterrupted time for strategic deep work or high-stakes decision making.",
+    painPoints: [
+      {
+        title: "Fragmented Focus Time",
+        desc: "Random 30-minute gaps between meetings left no room for deep strategic work, resulting in late-night catch-up sessions.",
+      },
+      {
+        title: "Meeting Overruns & Zero Buffers",
+        desc: "Back-to-back calls without transition buffers caused cascading delays, late arrivals, and high daily cognitive fatigue.",
+      },
+      {
+        title: "Uncontrolled Calendar Access",
+        desc: "Anyone with a booking link or internal invite could schedule over crucial focus periods and personal wellness blocks.",
+      },
+      {
+        title: "Missing Agendas & Context",
+        desc: "Meetings started without defined goals, relevant documents, or prior briefings, wasting valuable executive attention.",
+      },
+    ],
+  },
+  snapshot: {
+    role: "Executive Virtual Assistant / EA",
+    type: "Simulated Executive Client Support",
+    toolsUsed: ["Google Calendar", "Google Workspace", "Calendly", "Google Meet / Zoom", "Notion / Slack"],
+    primaryObjective:
+      "Transform reactive schedule chaos into an organized, proactive time architecture that protects executive energy and guarantees 10+ hours of weekly deep work.",
+  },
+  system: {
+    heading: "The Color-Coded Time Architecture",
+    description:
+      "Every block on the calendar serves a designated cognitive purpose. By utilizing structured color categories, the executive can assess their weekly energy balance and daily flow at a single glance.",
+    colorCodes: [
+      {
+        name: "Internal Meetings",
+        colorHex: "#EAB308",
+        colorBg: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
+        purpose: "Team standups, leadership syncs, 1:1 check-ins, operations & hiring reviews.",
+      },
+      {
+        name: "Client & Prospect Meetings",
+        colorHex: "#22C55E",
+        colorBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+        purpose: "External partner calls, client strategy sessions, business development, and prospect demos.",
+      },
+      {
+        name: "Focus Time & Deep Work",
+        colorHex: "#A855F7",
+        colorBg: "bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30",
+        purpose: "Protected, no-interruption blocks for strategic planning, board deck review, and high-impact tasks.",
+      },
+      {
+        name: "Admin & Inbox Processing",
+        colorHex: "#F97316",
+        colorBg: "bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30",
+        purpose: "Daily triage, email processing, task coordination, and end-of-day reconciliation.",
+      },
+      {
+        name: "Personal & Wellness",
+        colorHex: "#0EA5E9",
+        colorBg: "bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30",
+        purpose: "Guaranteed 1-hour lunch shield, workout sessions, and mental breaks to prevent burnout.",
+      },
+      {
+        name: "Travel & Buffers",
+        colorHex: "#EF4444",
+        colorBg: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30",
+        purpose: "Commute windows, transit buffers, and pre/post meeting breathing room.",
+      },
+    ],
+    rules: [
+      {
+        rule: "Speedy Meetings Discipline",
+        detail:
+          "Standardized 25-minute (for 30m) and 50-minute (for 60m) slots to automatically inject 5-10 minute natural recovery buffers between calls.",
+      },
+      {
+        rule: "Morning Deep Work Shield",
+        detail:
+          "Mornings before 10am are prioritized for strategic focus and executive planning before external interruptions begin.",
+      },
+      {
+        rule: "Non-Negotiable Lunch Block",
+        detail:
+          "12:00 PM – 1:00 PM daily is locked out to protect physical energy and sustained afternoon clarity.",
+      },
+    ],
+  },
+  showcaseViews: [
+    {
+      id: "day",
+      label: "Daily View (Focused Flow)",
+      image: "/calendar_day.png",
+      badge: "Micro Execution & Precision",
+      summary:
+        "A breakdown of Monday, October 5th showcasing how morning planning leads into deep work, leadership alignment, client strategy, and clean EOD closure.",
+      highlights: [
+        "8:00 AM – 9:00 AM: Weekly Planning & Priorities kick-off.",
+        "9:00 AM – 10:15 AM: Dedicated Focus Time for high-priority initiatives.",
+        "12:00 PM – 1:00 PM: Protected lunch break without meeting intrusions.",
+        "4:30 PM – 5:00 PM: End-of-Day Review & Tomorrow Prep ensuring nothing slips through the cracks.",
+      ],
+    },
+    {
+      id: "weekly",
+      label: "Weekly View (Core Schedule)",
+      image: "/calendar_weekly.png",
+      badge: "Macro Rhythm & Cadence",
+      summary:
+        "Balanced distribution of internal syncs, high-value client strategy, protected focus blocks, and buffer windows across October 2026.",
+      highlights: [
+        "Color-coded categories give instant visibility into energy expenditure.",
+        "Mondays kick off with weekly planning, while Fridays wrap with finance & next-week prep.",
+        "Mid-day focus blocks (Wed/Thu) are fiercely guarded against ad-hoc bookings.",
+        "Travel times (red) and buffers are blocked out explicitly ahead of commitments.",
+      ],
+    },
+    {
+      id: "month",
+      label: "Monthly View (Strategic Planning)",
+      image: "/calendar_month.png",
+      badge: "Long-Range Planning",
+      summary:
+        "Month-long structural layout for October 2026 illustrating regular recurring rhythms, consistency, and predictable executive availability.",
+      highlights: [
+        "Consistent weekly operating rhythms maintained without scheduling drift.",
+        "Balanced meeting density avoiding dangerous back-to-back cluster days.",
+        "Holidays and key milestone deadlines planned proactively weeks in advance.",
+      ],
+    },
+  ],
+  methodology: [
+    {
+      step: "01",
+      title: "Strategic Gatekeeping",
+      desc: "Every invite is vetted against current quarterly priorities. Low-value requests are redirected to async email, delegated, or declined with courteous executive language.",
+    },
+    {
+      step: "02",
+      title: "Mandatory Agenda Enforcement",
+      desc: "No meeting is confirmed without a clear agenda, goal, and attached prep materials. Attendees receive briefing docs 24 hours prior.",
+    },
+    {
+      step: "03",
+      title: "Buffer & Travel Cushioning",
+      desc: "Automatic padding between calls prevents cascading tardiness and accommodates timezone shifts across international clients.",
+    },
+    {
+      step: "04",
+      title: "Daily Morning & Evening Briefs",
+      desc: "Executive receives a concise Slack/Email daily briefing each morning outlining today's lineup, required decisions, and context notes.",
+    },
+  ],
+  beforeAfter: [
+    {
+      metric: "Meeting Load & Overlap",
+      before: "35+ hrs/week with frequent double-bookings and ad-hoc interruptions",
+      after: "18–22 curated hrs/week with ZERO double-bookings and structured time",
+    },
+    {
+      metric: "Deep Work / Focus Blocks",
+      before: "0–2 hours fragmented across tiny gaps; forced to work late nights",
+      after: "10–14 protected hours/week locked in prime cognitive energy zones",
+    },
+    {
+      metric: "Meeting Preparation",
+      before: "Arriving without context; scrambling for links and documents",
+      after: "100% of meetings equipped with agendas, participant dossiers, and links",
+    },
+    {
+      metric: "Executive Burnout / Energy",
+      before: "Exhausted by 2 PM; reactive firefighting throughout the entire day",
+      after: "Sustainable pacing, protected lunch, and clear end-of-day closure",
+    },
+  ],
+  workflowSteps: [
+    {
+      num: "1",
+      name: "Triage & Filter",
+      action: "Review incoming scheduling requests, verify urgency, and check priority alignment.",
+    },
+    {
+      num: "2",
+      name: "Time & Buffer Placement",
+      action: "Match request to optimal cognitive slot (e.g. external vs internal) and inject 10-15m buffer.",
+    },
+    {
+      num: "3",
+      name: "Context & Link Setup",
+      action: "Generate secure Meet/Zoom links, attach dossiers, pitch decks, or meeting notes directly.",
+    },
+    {
+      num: "4",
+      name: "Confirmation & Sync",
+      action: "Send polite confirmations with calendar invites and timezone conversions clearly marked.",
+    },
+    {
+      num: "5",
+      name: "Daily Audit & Reconciliation",
+      action: "Review tomorrow's schedule at 4:30 PM, resolve sudden conflicts, and issue the daily executive digest.",
+    },
+  ],
+  tools: [
+    {
+      name: "Google Calendar",
+      role: "Core calendar management, color-coded time architecture, multiple layered schedules, and recurring event cadences.",
+      icon: "Calendar",
+    },
+    {
+      name: "Google Workspace",
+      role: "Gmail inbox triage, Google Meet video integration, Docs meeting briefings, and Drive asset linking.",
+      icon: "FolderKanban",
+    },
+    {
+      name: "Calendly / Smart Booking",
+      role: "Customized booking links with pre-set buffers, daily booking caps, and required qualifying questionnaires.",
+      icon: "Clock",
+    },
+    {
+      name: "Notion & Slack",
+      role: "Async meeting agendas, stakeholder briefing cards, and daily morning/evening digest broadcasting.",
+      icon: "MessageSquare",
+    },
+  ],
+  outcomes: [
+    { value: "12+ hrs", label: "Strategic focus time reclaimed per week" },
+    { value: "0", label: "Double-bookings or scheduling conflicts" },
+    { value: "100%", label: "Meetings with pre-vetted agendas & links" },
+    { value: "15 min", label: "Guaranteed recovery buffer between external calls" },
+  ],
+};
+
 export const projects = [
   {
+    title: "Executive Calendar Management",
+    category: "Sample Client Project",
+    role: "Executive Assistant",
+    description:
+      "Professional executive calendar planning and time-management system designed to organize meetings, protect focus time, and streamline an executive's workday.",
+    toolsText: "Google Calendar • Executive Support • Time Management",
+    tags: [
+      "Google Calendar",
+      "Google Workspace",
+      "Calendar Management",
+      "Executive Support",
+      "Time Management",
+    ],
+    thumbnail: "/calendar_weekly.png",
+    link: "#calendar-case-study",
+    linkLabel: "View Case Study →",
+    status: "featured" as const,
+    isCaseStudy: true,
+  },
+  {
     title: "Assist N Achieve, School Management Portal",
+    category: "Academic Capstone",
+    role: "Back End Programmer",
     description:
       "Capstone project: a full web based school management portal with REST API routes and MongoDB collections for user accounts, enrollment records, and data validation, built collaboratively with agile workflows, structured documentation, and role based access control.",
+    toolsText: "Node.js • Express.js • MongoDB • REST API",
     tags: ["Node.js", "Express.js", "MongoDB", "REST API", "Docs"],
     link: "",
     linkLabel: "Not hosted",
     status: "offline" as const,
+    isCaseStudy: false,
   },
   {
     title: "Herdoza Fitness, Membership and Booking System",
+    category: "Course Project",
+    role: "Back End Programmer",
     description:
       "MERN stack upgrade of a frontend only prototype. Implemented user authentication, membership management, and booking endpoints with MongoDB schemas, wired the frontend for live data updates, and tested all endpoints with Postman.",
+    toolsText: "Node.js • React • MongoDB • MERN",
     tags: ["Node.js", "React", "MongoDB", "MERN", "Postman"],
     link: "",
     linkLabel: "Not hosted",
     status: "offline" as const,
+    isCaseStudy: false,
   },
 ];
 
@@ -266,5 +550,6 @@ export const contact = {
   description:
     "I'm actively looking for a full time remote role. Whether you need someone to manage your inbox, coordinate your team, or build systems that save you hours every week, I'm ready to hit the ground running. Let's talk.",
 };
+
 
 
