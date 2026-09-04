@@ -46,7 +46,7 @@ export default function Navbar() {
           href="#"
           className="font-mono text-sm font-medium tracking-tight text-ink dark:text-dark-ink"
         >
-          {profile.name.toLowerCase()}<span className="text-action">.dev</span>
+          {profile.name.toLowerCase()}<span className="text-action">.norwood</span>
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">

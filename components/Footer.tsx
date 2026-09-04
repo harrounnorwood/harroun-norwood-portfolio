@@ -13,7 +13,7 @@ export default function Footer() {
           className="font-mono text-sm font-medium tracking-tight text-ink dark:text-dark-ink"
         >
           {profile.name.toLowerCase()}
-          <span className="text-action">.dev</span>
+          <span className="text-action">.norwood</span>
         </a>
 
         {/* Social links */}
