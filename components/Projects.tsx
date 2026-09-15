@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { ArrowUpRight, WifiOff, Sparkles, Calendar, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { projects } from "@/data/content";
 import FadeUp from "./FadeUp";
-import CalendarCaseStudyModal from "./CalendarCaseStudyModal";
+
+const CalendarCaseStudyModal = dynamic(() => import("./CalendarCaseStudyModal"));
 
 export default function Projects() {
   const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);
@@ -193,10 +195,12 @@ export default function Projects() {
       </div>
 
       {/* Case study interactive modal */}
-      <CalendarCaseStudyModal
-        isOpen={isCaseStudyOpen}
-        onClose={() => setIsCaseStudyOpen(false)}
-      />
+      {isCaseStudyOpen && (
+        <CalendarCaseStudyModal
+          isOpen={isCaseStudyOpen}
+          onClose={() => setIsCaseStudyOpen(false)}
+        />
+      )}
     </section>
   );
 }

@@ -1,6 +1,28 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, Inter, IBM_Plex_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Harroun | Tech Executive Assistant and Operations Partner",
@@ -49,6 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      className={`${jakarta.variable} ${inter.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-body text-ink antialiased">
