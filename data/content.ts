@@ -13,10 +13,10 @@ export const profile = {
   location: "Baliwag, Bulacan, Philippines",
   availability: "Available for full-time work",
   tagline:
-    "Tech savvy BSIT graduate with 500 hours of hands-on administrative and data operations experience. I combine Google Workspace, Microsoft 365, and AI tools to keep your operations running smoothly while you focus on growth.",
+    "Tech-savvy BSIT graduate pursuing a Virtual Assistant, Executive Assistant, or administrative support role, with hands-on experience in administrative support and data operations. I bring accuracy, tech fluency, and reliable follow-through to keep your operations moving.",
   email: "harrounnorwood@gmail.com",
   phone: "+63 930 756 1163",
-  resumeUrl: "/Harroun_Norwood_Resume_Updated.pdf",
+  resumeUrl: "/Harroun_Norwood_Resume_Updated_GIP.pdf",
   socials: {
     linkedin: "https://www.linkedin.com/in/harroun-norwood-a92911422/",
     github: "https://github.com/harrounnorwood",
@@ -74,7 +74,7 @@ export const workflowNodes = [
 export const about = {
   heading: "The assistant who keeps everything on track",
   paragraphs: [
-    "I'm Harroun, a tech savvy BSIT graduate pursuing a full time remote Executive Assistant or a Virtual Assistant role. I bring hands-on experience in administrative support and data operations from a 500-hour government internship, where I managed high-volume data encoding, routed official documents between divisions, and rebuilt filing systems that cut search time for the whole office.",
+    "I'm Harroun, a BSIT graduate pursuing a remote Executive Assistant, Virtual Assistant, or administrative support role. I bring hands-on experience in administrative support and data operations from a 500-hour internship and a Government Internship Program placement, including high-volume data work, document routing, and records management.",
     "I'm skilled in Google Workspace, Microsoft 365, and digital filing systems, with a strong habit of accuracy on repetitive, detail-heavy tasks. I learn new tools quickly, stay comfortable with multiple priorities in a fast-paced environment, and look for ways to automate anything I do three times.",
     "Whether you're a founder, consultant, or scaling team, I'm ready to hit the ground running on inbox zero, calendar management, research, and building the systems that keep your day to day operations running without friction.",
   ],
@@ -189,6 +189,14 @@ export const stack = [
 
 // Latest items first.
 export const experience = [
+  {
+    period: "September to December 2026",
+    title: "Government Internship Program (GIP) Intern",
+    org: "Persons with Disability Affairs Office, City Social Welfare and Development Office",
+    description:
+      "Provided administrative support through data entry for 238 PWD and 50 senior citizen forms. Organized an 8,300+ record PWD master list into 27 barangay sheets, maintained disability tracking forms, and helped organize a 5,186-beneficiary rice assistance masterlist and field distribution to 3,987 beneficiaries. Also encoded event attendance and supported office programs.",
+    type: "work" as const,
+  },
   {
     period: "January to April 2026",
     title: "Administrative & Data Operations Intern",
