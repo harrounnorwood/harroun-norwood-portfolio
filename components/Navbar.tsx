@@ -77,12 +77,9 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/60 bg-emerald-50/80 px-2.5 py-1 dark:border-emerald-500/20 dark:bg-emerald-500/10">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-breathe absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            </span>
-            <span className="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-action" />
+            <span className="text-[12px] font-medium text-muted dark:text-dark-muted">
               {profile.availability}
             </span>
           </span>
@@ -154,12 +151,9 @@ export default function Navbar() {
               ))}
             </ul>
             <div className="px-6 pb-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/60 bg-emerald-50/80 px-2.5 py-1 dark:border-emerald-500/20 dark:bg-emerald-500/10">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-breathe absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                </span>
-                <span className="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-action" />
+                <span className="text-[12px] font-medium text-muted dark:text-dark-muted">
                   {profile.availability}
                 </span>
               </span>
